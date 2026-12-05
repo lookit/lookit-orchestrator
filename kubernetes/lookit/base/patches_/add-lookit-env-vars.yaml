@@ -539,3 +539,12 @@
         key: BLOCK_RULES_ENABLED
         name: lookit-configmap
         optional: true
+
+- op: add
+  path: /spec/template/spec/containers/0/env/-
+  value:
+    name: GITHUB_API_TOKEN
+    valueFrom:
+      secretKeyRef:
+        key: GITHUB_API_TOKEN
+        name: lookit-secrets

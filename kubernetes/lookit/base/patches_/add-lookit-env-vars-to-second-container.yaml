@@ -517,3 +517,12 @@
       secretKeyRef:
         key: AWS_LAMBDA_SECRET_ACCESS_KEY
         name: lookit-secrets    
+
+- op: add
+  path: /spec/template/spec/containers/1/env/-
+  value:
+    name: GITHUB_API_TOKEN
+    valueFrom:
+      secretKeyRef:
+        key: GITHUB_API_TOKEN
+        name: lookit-secrets
