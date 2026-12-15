@@ -548,3 +548,13 @@
       secretKeyRef:
         key: GITHUB_API_TOKEN
         name: lookit-secrets
+
+- op: add
+  path: /spec/template/spec/containers/0/env/-
+  value:
+    name: ACCOUNTING_TALLY_SETTLEMENT_STARTS_AT
+    valueFrom:
+      configMapKeyRef:
+        key: ACCOUNTING_TALLY_SETTLEMENT_STARTS_AT
+        name: lookit-configmap
+        optional: true
