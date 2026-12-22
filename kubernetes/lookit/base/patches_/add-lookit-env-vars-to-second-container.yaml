@@ -536,3 +536,13 @@
         key: ACCOUNTING_TALLY_SETTLEMENT_STARTS_AT
         name: lookit-configmap
         optional: true
+
+- op: add
+  path: /spec/template/spec/containers/1/env/-
+  value:
+    name: ACCOUNTING_CHARGING_STARTS_AT
+    valueFrom:
+      configMapKeyRef:
+        key: ACCOUNTING_CHARGING_STARTS_AT
+        name: lookit-configmap
+        optional: true
